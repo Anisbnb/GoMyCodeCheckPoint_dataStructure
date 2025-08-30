@@ -1,0 +1,46 @@
+ALGORITHM SumDistinct
+VAR
+    set1 : ARRAY[4] OF INTEGER := [3, 1, 7, 9];
+    set2 : ARRAY[5] OF INTEGER := [2, 4, 1, 9, 3];
+    i, j, sum : INTEGER;
+    isDuplicate : BOOLEAN;
+
+BEGIN
+    sum := 0;
+
+    // Step 1: Check elements of set1
+    FOR i FROM 0 TO LENGTH(set1)-1 DO
+        isDuplicate := FALSE;
+
+        // Check if set1[i] is also in set2
+        FOR j FROM 0 TO LENGTH(set2)-1 DO
+            IF set1[i] = set2[j] THEN
+                isDuplicate := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+
+        // If not found in set2, add to sum
+        IF isDuplicate = FALSE THEN
+            sum := sum + set1[i];
+        END_IF
+    END_FOR
+
+    // Step 2: Check elements of set2 that are not in set1
+    FOR i FROM 0 TO LENGTH(set2)-1 DO
+        isDuplicate := FALSE;
+
+        FOR j FROM 0 TO LENGTH(set1)-1 DO
+            IF set2[i] = set1[j] THEN
+                isDuplicate := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+
+        IF isDuplicate = FALSE THEN
+            sum := sum + set2[i];
+        END_IF
+    END_FOR
+
+    WRITE("Sum of distinct elements = ", sum);
+END

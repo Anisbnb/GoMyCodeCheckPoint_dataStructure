@@ -1,0 +1,63 @@
+ALGORITHM DotProductOrthogonal
+VAR
+    n, i, pair : INTEGER
+    v1, v2 : ARRAY [0..99] OF REAL
+    ps : REAL
+    m : INTEGER  // number of vector pairs
+BEGIN
+    OUTPUT "Enter the number of vector pairs:"
+    INPUT m
+
+    FOR pair FROM 1 TO m DO
+        OUTPUT "Enter the size of vectors for pair ", pair, ":"
+        INPUT n
+
+        OUTPUT "Enter elements of vector v1:"
+        FOR i FROM 0 TO n-1 DO
+            INPUT v1[i]
+        END_FOR
+
+        OUTPUT "Enter elements of vector v2:"
+        FOR i FROM 0 TO n-1 DO
+            INPUT v2[i]
+        END_FOR
+
+        // --- Procedure version ---
+        PROCEDURE dot_product(v1 : ARRAY OF REAL, v2 : ARRAY OF REAL, n : INTEGER, VAR ps : REAL)
+        VAR j : INTEGER
+        BEGIN
+            ps := 0
+            FOR j FROM 0 TO n-1 DO
+                ps := ps + (v1[j] * v2[j])
+            END_FOR
+        END_PROCEDURE
+        // -------------------------
+
+        CALL dot_product(v1, v2, n, ps)
+
+        IF ps = 0 THEN
+            OUTPUT "Pair ", pair, ": Vectors are orthogonal."
+        ELSE
+            OUTPUT "Pair ", pair, ": Vectors are NOT orthogonal."
+        END_IF
+    END_FOR
+
+    // --- Function version ---
+    FUNCTION dot_product_func(v1 : ARRAY OF REAL, v2 : ARRAY OF REAL, n : INTEGER) RETURNS REAL
+    VAR j : INTEGER, sum : REAL
+    BEGIN
+        sum := 0
+        FOR j FROM 0 TO n-1 DO
+            sum := sum + (v1[j] * v2[j])
+        END_FOR
+        RETURN sum
+    END_FUNCTION
+
+    // Example usage of function version:
+    ps := dot_product_func(v1, v2, n)
+    IF ps = 0 THEN
+        OUTPUT "Function version: vectors are orthogonal."
+    ELSE
+        OUTPUT "Function version: vectors are NOT orthogonal."
+    END_IF
+END
